@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Informasi Rawat Inap - VeraMedika</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- SIDEBAR NAVIGASI -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo-mark">
+                <div class="logo-pulse"></div>
+                <i class="fa-solid fa-heart-pulse"></i>
+            </div>
+            <div class="logo-text">
+                <h2>VeraMedika</h2>
+                <span>SIRI Enterprise v2.0</span>
+            </div>
+        </div>
+
+        <div class="sidebar-divider"></div>
+
+        <nav>
+            <p class="nav-section-label">MENU UTAMA</p>
+            <a href="#" class="nav-link active" data-target="dashboard">
+                <span class="nav-icon"><i class="fa-solid fa-chart-pie"></i></span>
+                <span class="nav-label">Dashboard Utama</span>
+                <span class="nav-indicator"></span>
+            </a>
+            <a href="#" class="nav-link" data-target="pasien-masuk">
+                <span class="nav-icon"><i class="fa-solid fa-hospital-user"></i></span>
+                <span class="nav-label">Pasien Masuk</span>
+                <span class="nav-indicator"></span>
+            </a>
+            <a href="#" class="nav-link" data-target="pasien-keluar">
+                <span class="nav-icon"><i class="fa-solid fa-door-open"></i></span>
+                <span class="nav-label">Pasien Keluar</span>
+                <span class="nav-indicator"></span>
+            </a>
+            <a href="#" class="nav-link" data-target="layanan">
+                <span class="nav-icon"><i class="fa-solid fa-hand-holding-medical"></i></span>
+                <span class="nav-label">Tarif Layanan</span>
+                <span class="nav-indicator"></span>
+            </a>
+            <a href="#" class="nav-link" data-target="laporan-lengkap">
+                <span class="nav-icon"><i class="fa-solid fa-file-invoice-dollar"></i></span>
+                <span class="nav-label">Laporan Lengkap</span>
+                <span class="nav-indicator"></span>
+            </a>
+        </nav>
+
+        <div class="sidebar-divider"></div>
+
+        <div class="sidebar-user">
+            <div class="user-avatar-wrap">
+                <div class="user-avatar-inner">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+                <span class="user-status-dot"></span>
+            </div>
+            <div class="user-details">
+                <p class="user-name">Prof. Vera Dwi</p>
+                <span class="user-role">Sertifikasi Senior</span>
+            </div>
+            <div class="user-logout" title="Logout">
+                <i class="fa-solid fa-right-from-bracket"></i>
+            </div>
+        </div>
+
+        <button class="sidebar-toggle" id="sidebar-toggle" title="Toggle Sidebar">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+    </aside>
+
+    <!-- KONTEN UTAMA -->
+    <main class="content" id="main-content">
+
+        <!-- TOP HEADER BAR -->
+        <header class="top-bar">
+            <div class="top-bar-left">
+                <button class="mobile-menu-btn" id="mobile-menu-btn">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <div class="breadcrumb">
+                    <span><i class="fa-solid fa-house-medical"></i></span>
+                    <span class="bc-sep">/</span>
+                    <span id="content-title">Dashboard Utama</span>
+                </div>
+            </div>
+            <div class="top-bar-right">
+                <div class="search-bar">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="global-search" placeholder="Cari pasien, data...">
+                </div>
+                <div class="date-chip">
+                    <i class="fa-regular fa-calendar-check"></i>
+                    <span id="current-date">-</span>
+                </div>
+                <div class="notif-bell">
+                    <i class="fa-regular fa-bell"></i>
+                    <span class="notif-dot">3</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- KPI CARDS BARIS -->
+        <div class="kpi-strip">
+            <div class="kpi-card kpi-blue">
+                <div class="kpi-icon"><i class="fa-solid fa-wallet"></i></div>
+                <div class="kpi-body">
+                    <span class="kpi-label">Total Pendapatan</span>
+                    <p class="kpi-value" id="stat-pendapatan">Rp 0</p>
+                </div>
+                <div class="kpi-sparkline">
+                    <svg viewBox="0 0 80 30" preserveAspectRatio="none">
+                        <polyline points="0,28 15,20 30,24 45,10 60,15 80,4" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.5"/>
+                    </svg>
+                </div>
+            </div>
+            <div class="kpi-card kpi-teal">
+                <div class="kpi-icon"><i class="fa-solid fa-user-injured"></i></div>
+                <div class="kpi-body">
+                    <span class="kpi-label">Jumlah Pasien Aktif</span>
+                    <p class="kpi-value" id="stat-pasien">0</p>
+                </div>
+                <div class="kpi-sparkline">
+                    <svg viewBox="0 0 80 30" preserveAspectRatio="none">
+                        <polyline points="0,22 15,18 30,12 45,16 60,8 80,5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.5"/>
+                    </svg>
+                </div>
+            </div>
+            <div class="kpi-card kpi-violet">
+                <div class="kpi-icon"><i class="fa-solid fa-bed-pulse"></i></div>
+                <div class="kpi-body">
+                    <span class="kpi-label">Pasien Keluar Bulan Ini</span>
+                    <p class="kpi-value" id="stat-keluar">0</p>
+                </div>
+                <div class="kpi-sparkline">
+                    <svg viewBox="0 0 80 30" preserveAspectRatio="none">
+                        <polyline points="0,25 20,18 40,22 60,10 80,6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.5"/>
+                    </svg>
+                </div>
+            </div>
+            <div class="kpi-card kpi-amber">
+                <div class="kpi-icon"><i class="fa-solid fa-stethoscope"></i></div>
+                <div class="kpi-body">
+                    <span class="kpi-label">Total Layanan Tersedia</span>
+                    <p class="kpi-value" id="stat-layanan">0</p>
+                </div>
+                <div class="kpi-sparkline">
+                    <svg viewBox="0 0 80 30" preserveAspectRatio="none">
+                        <polyline points="0,20 20,22 40,14 60,16 80,8" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.5"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== VIEW: DASHBOARD ===== -->
+        <section id="dashboard" class="view active">
+            <div class="view-grid">
+                <div class="panel panel-wide">
+                    <div class="panel-header">
+                        <div class="panel-title-group">
+                            <span class="panel-icon teal"><i class="fa-solid fa-chart-line"></i></span>
+                            <div>
+                                <h3 class="panel-title">Statistik Penggunaan Layanan Rawat Inap</h3>
+                                <p class="panel-subtitle">Simulasi SQL: GROUP BY &amp; HAVING COUNT(&ast;) &ge; 1</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Nama Layanan</th>
+                                    <th>Jumlah Pasien</th>
+                                    <th>Total Penerimaan</th>
+                                </tr>
+                            </thead>
+                            <tbody id="body-stats"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="panel panel-narrow">
+                    <div class="panel-header">
+                        <div class="panel-title-group">
+                            <span class="panel-icon violet"><i class="fa-solid fa-circle-nodes"></i></span>
+                            <div>
+                                <h3 class="panel-title">Query SQL Aktif</h3>
+                                <p class="panel-subtitle">Referensi Source Code</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="sql-cards">
+                        <div class="sql-chip">
+                            <span class="sql-chip-badge">Source 4</span>
+                            <code>GROUP BY &amp; HAVING</code>
+                        </div>
+                        <div class="sql-chip">
+                            <span class="sql-chip-badge">Source 6</span>
+                            <code>INNER JOIN (4 Tabel)</code>
+                        </div>
+                        <div class="sql-chip">
+                            <span class="sql-chip-badge">Source 7</span>
+                            <code>WHERE sex = 'P'</code>
+                        </div>
+                        <div class="sql-chip">
+                            <span class="sql-chip-badge">Source 8</span>
+                            <code>BETWEEN &amp; &gt; 500000</code>
+                        </div>
+                        <div class="sql-chip">
+                            <span class="sql-chip-badge">Source 9</span>
+                            <code>UPDATE diagnosa</code>
+                        </div>
+                    </div>
+                    <div class="info-alert">
+                        <i class="fa-solid fa-circle-info"></i>
+                        <p>Semua data adalah simulasi berdasarkan struktur database akademik Sistem Rawat Inap.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== VIEW: PASIEN MASUK ===== -->
+        <section id="pasien-masuk" class="view">
+            <div class="view-grid">
+                <div class="panel panel-wide">
+                    <div class="panel-header">
+                        <div class="panel-title-group">
+                            <span class="panel-icon teal"><i class="fa-solid fa-list-check"></i></span>
+                            <div>
+                                <h3 class="panel-title">Daftar Aktif Pasien Rawat Inap</h3>
+                                <p class="panel-subtitle">Tabel tb_pasien_masuk — Data registrasi pasien aktif</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>No. Reg</th>
+                                    <th>Nama Pasien</th>
+                                    <th>Umur / JK</th>
+                                    <th>Diagnosa Awal</th>
+                                    <th>Tanggal Masuk</th>
+                                    <th>Skema</th>
+                                </tr>
+                            </thead>
+                            <tbody id="body-pasien-masuk"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- FORM REGISTRASI PASIEN -->
+                <div class="panel panel-form">
+                    <div class="panel-header">
+                        <div class="panel-title-group">
+                            <span class="panel-icon blue"><i class="fa-solid fa-user-plus"></i></span>
+                            <div>
+                                <h3 class="panel-title">Registrasi Pasien Baru</h3>
+                                <p class="panel-subtitle">Formulir pendaftaran rawat inap</p>
+                            </div>
+                        </div>
+                    </div>
+                    <form id="form-registrasi-pasien" novalidate>
+                        <div class="form-group">
+                            <label for="reg-nama">
+                                <i class="fa-solid fa-user"></i> Nama Lengkap Pasien
+                            </label>
+                            <input type="text" id="reg-nama" required placeholder="Nama lengkap sesuai KTP...">
+                            <span class="form-err" id="err-reg-nama">Nama lengkap wajib diisi.</span>
+                        </div>
+
+                        <div class="form-row-double">
+                            <div class="form-group">
+                                <label for="reg-sex">
+                                    <i class="fa-solid fa-venus-mars"></i> Jenis Kelamin
+                                </label>
+                                <select id="reg-sex" required>
+                                    <option value="" disabled selected>Pilih...</option>
+                                    <option value="L">Laki-Laki (L)</option>
+                                    <option value="P">Perempuan (P)</option>
+                                </select>
+                                <span class="form-err" id="err-reg-sex">Jenis kelamin wajib dipilih.</span>
+                            </div>
+                            <div class="form-group">
+                                <label for="reg-umur">
+                                    <i class="fa-solid fa-cake-candles"></i> Umur (Tahun)
+                                </label>
+                                <input type="number" id="reg-umur" required min="1" max="120" placeholder="Contoh: 30">
+                                <span class="form-err" id="err-reg-umur">Umur tidak valid (1–120).</span>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="reg-diagnosa">
+                                <i class="fa-solid fa-stethoscope"></i> Diagnosa Klinis Awal
+                            </label>
+                            <input type="text" id="reg-diagnosa" required placeholder="Diagnosa awal dari dokter...">
+                            <span class="form-err" id="err-reg-diagnosa">Diagnosa wajib diisi.</span>
+                        </div>
+
+                        <div class="form-row-double">
+                            <div class="form-group">
+                                <label for="reg-tgl">
+                                    <i class="fa-regular fa-calendar-plus"></i> Tanggal Masuk
+                                </label>
+                                <input type="date" id="reg-tgl" required>
+                                <span class="form-err" id="err-reg-tgl">Tanggal masuk wajib diisi.</span>
+                            </div>
+                            <div class="form-group">
+                                <label for="reg-status">
+                                    <i class="fa-solid fa-id-card-clip"></i> Kategori Jaminan
+                                </label>
+                                <select id="reg-status" required>
+                                    <option value="" disabled selected>Pilih...</option>
+                                    <option value="BPJS">BPJS Kesehatan</option>
+                                    <option value="Umum">Umum / Pribadi</option>
+                                </select>
+                                <span class="form-err" id="err-reg-status">Kategori jaminan wajib dipilih.</span>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="reg-operator">
+                                <i class="fa-solid fa-user-shield"></i> Petugas Penerima (Operator)
+                            </label>
+                            <select id="reg-operator" required>
+                                <option value="1">Budi Santoso</option>
+                                <option value="2">Sari Dewi</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="btn-submit">
+                            <i class="fa-solid fa-floppy-disk"></i>
+                            <span>Daftarkan Pasien</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== VIEW: PASIEN KELUAR ===== -->
+        <section id="pasien-keluar" class="view">
+            <div class="panel">
+                <div class="panel-header">
+                    <div class="panel-title-group">
+                        <span class="panel-icon amber"><i class="fa-solid fa-door-open"></i></span>
+                        <div>
+                            <h3 class="panel-title">Catatan Pasien Keluar &amp; Penyelesaian Administrasi</h3>
+                            <p class="panel-subtitle">Tabel tb_pasien_keluar — Simulasi SQL: WHERE lama_inap BETWEEN 3 AND 7 AND tot_biaya &gt; 500000</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Kode Keluar</th>
+                                <th>No. Registrasi</th>
+                                <th>Tanggal Keluar</th>
+                                <th>Durasi Rawat</th>
+                                <th>Kode Pelayanan</th>
+                                <th>Total Biaya</th>
+                            </tr>
+                        </thead>
+                        <tbody id="body-pasien-keluar"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== VIEW: TARIF LAYANAN ===== -->
+        <section id="layanan" class="view">
+            <div class="panel">
+                <div class="panel-header">
+                    <div class="panel-title-group">
+                        <span class="panel-icon violet"><i class="fa-solid fa-hand-holding-medical"></i></span>
+                        <div>
+                            <h3 class="panel-title">Tarif dan Layanan Standar Rawat Inap</h3>
+                            <p class="panel-subtitle">Master tabel tb_biaya_pelayanan — Daftar harga resmi layanan rawat inap</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Kode Layanan</th>
+                                <th>Deskripsi Layanan</th>
+                                <th>Tarif Biaya</th>
+                                <th>Keterangan</th>
+                            </tr>
+                        </thead>
+                        <tbody id="body-layanan"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== VIEW: LAPORAN LENGKAP ===== -->
+        <section id="laporan-lengkap" class="view">
+            <div class="panel">
+                <div class="panel-header">
+                    <div class="panel-title-group">
+                        <span class="panel-icon blue"><i class="fa-solid fa-file-invoice-dollar"></i></span>
+                        <div>
+                            <h3 class="panel-title">Laporan Komprehensif Transaksi Pasien Rawat Inap</h3>
+                            <p class="panel-subtitle">Simulasi SQL INNER JOIN: tb_pasien_keluar ⋈ tb_pasien_masuk ⋈ tb_biaya_pelayanan ⋈ tb_operator</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Nama Pasien</th>
+                                <th>Diagnosa Akhir</th>
+                                <th>Tanggal Masuk</th>
+                                <th>Tanggal Keluar</th>
+                                <th>Durasi</th>
+                                <th>Paket Layanan</th>
+                                <th>Total Tagihan</th>
+                                <th>Operator</th>
+                            </tr>
+                        </thead>
+                        <tbody id="body-laporan-lengkap"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- TOAST NOTIFICATION -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- OVERLAY MOBILE -->
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
